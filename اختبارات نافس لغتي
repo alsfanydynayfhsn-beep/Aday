@@ -1,0 +1,916 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تدريبات نافس - مجال القراءة | متوسطة العلاء بن الحضرمي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        moe: {
+                            dark: '#064e3b',
+                            primary: '#047857',
+                            light: '#10b981',
+                            soft: '#ecfdf5',
+                            gold: '#d97706',
+                            goldLight: '#fef3c7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8fafc;
+        }
+        .passage-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .passage-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .passage-scroll::-webkit-scrollbar-thumb {
+            background: #047857;
+            border-radius: 10px;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .certificate-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+            border: 3px solid #047857;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- الشريط العلوي -->
+    <header class="bg-gradient-to-l from-moe-dark via-moe-primary to-emerald-700 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                    <!-- أيقونة كتاب SVG خفيفة -->
+                    <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="text-[11px] text-emerald-100 font-bold">وزارة التعليم • الاختبارات الوطنية (نافس)</div>
+                    <h1 class="text-sm sm:text-base font-black">متوسطة العلاء بن الحضرمي</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <div id="header-timer-box" class="hidden items-center gap-1.5 bg-black/25 px-3 py-1.5 rounded-xl border border-white/15 text-xs sm:text-sm font-bold">
+                    <span class="text-amber-300">الوقت:</span>
+                    <span id="timer-display" dir="ltr" class="font-mono">00:00</span>
+                </div>
+                <button type="button" onclick="openTeacherModal()" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 text-xs font-extrabold transition">
+                    لوحة المعلم
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6">
+
+        <!-- 1. شاشة البداية -->
+        <section id="welcome-screen" class="max-w-xl mx-auto fade-in">
+            <div class="bg-white rounded-3xl shadow-lg border border-slate-200/80 overflow-hidden">
+                <div class="bg-gradient-to-br from-moe-dark to-moe-primary p-6 sm:p-7 text-center text-white">
+                    <div class="inline-block bg-amber-400 text-moe-dark font-extrabold text-xs px-3.5 py-1 rounded-full mb-3">
+                        متوسطة العلاء بن الحضرمي
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-black mb-1.5">تدريبات نافس - مجال القراءة - الصف الثالث المتوسط</h2>
+                    <p class="text-emerald-100 text-xs sm:text-sm">اقرأ النصين بتمعن وأجب عن الأسئلة (16 سؤالاً) مع تصحيح فوري وشهادة إنجاز.</p>
+                </div>
+
+                <form id="student-form" onsubmit="startQuiz(event)" class="p-6 sm:p-7 space-y-5">
+                    <div id="form-error" class="hidden bg-red-50 border-r-4 border-red-500 text-red-700 p-3 rounded-xl text-xs sm:text-sm font-bold">
+                        يرجى إدخال اسم الطالب واختيار الفصل الدراسي قبل البدء.
+                    </div>
+
+                    <div>
+                        <label for="student-name" class="block text-sm font-extrabold text-slate-700 mb-2">
+                            اسم الطالب:
+                        </label>
+                        <input type="text" id="student-name" required placeholder="اكتب اسمك الكامل..."
+                            class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-moe-primary outline-none transition font-bold bg-slate-50 focus:bg-white">
+                    </div>
+
+                    <div>
+                        <label for="student-class" class="block text-sm font-extrabold text-slate-700 mb-2">
+                            اختر الفصل:
+                        </label>
+                        <select id="student-class" required
+                            class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-moe-primary outline-none transition font-bold bg-slate-50 focus:bg-white text-slate-800">
+                            <option value="" disabled selected>-- اختر صفك من القائمة --</option>
+                            <option value="ثالث أول">ثالث أول</option>
+                            <option value="ثالث ثاني">ثالث ثاني</option>
+                            <option value="ثالث ثالث">ثالث ثالث</option>
+                            <option value="ثالث رابع">ثالث رابع</option>
+                            <option value="ثالث خامس">ثالث خامس</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-moe-primary hover:bg-moe-dark text-white font-black text-base sm:text-lg shadow-md transition">
+                        ابدأ التدريب الآن
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 2. شاشة التدريب والأسئلة -->
+        <section id="quiz-screen" class="hidden fade-in space-y-5">
+            <!-- شريط بيانات الطالب والتقدم -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <div id="display-student-name" class="font-black text-slate-900 text-sm sm:text-base">اسم الطالب</div>
+                    <div id="display-student-class" class="text-xs font-bold text-moe-primary">الصف الدراسي</div>
+                </div>
+
+                <div class="flex-grow max-w-md w-full">
+                    <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+                        <span id="passage-badge" class="bg-moe-soft text-moe-dark px-2.5 py-0.5 rounded-full">النص الأول: (الرحمة)</span>
+                        <span>السؤال <span id="q-current-num" class="text-moe-primary font-black">1</span> من 16</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-moe-primary transition-all duration-300" style="width: 6.25%;"></div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl text-xs font-extrabold text-amber-900">
+                    النقاط: <span id="live-score" class="text-amber-700 text-sm font-black">0</span>
+                </div>
+            </div>
+
+            <!-- عرض النص المثبت + بطاقة السؤال -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- عمود النص القرائي المثبت -->
+                <div class="lg:col-span-5 bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden lg:sticky lg:top-20">
+                    <div class="bg-moe-dark text-white px-5 py-3 flex items-center justify-between">
+                        <h3 id="passage-title" class="font-black text-sm sm:text-base">النص الأول: (الرحمة)</h3>
+                        <button type="button" onclick="toggleMobilePassage()" class="lg:hidden text-xs bg-white/15 px-2.5 py-1 rounded-lg font-bold">
+                            إخفاء / إظهار
+                        </button>
+                    </div>
+                    <div id="passage-scroll-box" class="p-5 max-h-[320px] lg:max-h-[540px] overflow-y-auto passage-scroll bg-[#fffdf9] space-y-3 text-slate-800 leading-8 text-sm sm:text-base font-medium">
+                        <!-- فقرات النص تُعرض هنا -->
+                    </div>
+                </div>
+
+                <!-- عمود السؤال -->
+                <div class="lg:col-span-7 bg-white rounded-3xl shadow-md border border-slate-200/80 p-5 sm:p-7">
+                    <div class="flex items-center justify-between mb-3">
+                        <span id="q-skill" class="text-xs font-extrabold bg-moe-soft text-moe-dark px-3 py-1 rounded-full">فهم المقروء</span>
+                        <span class="text-xs font-bold text-slate-400">اختر الإجابة الصحيحة</span>
+                    </div>
+
+                    <h2 id="q-text" class="text-lg sm:text-xl font-black text-slate-900 leading-relaxed mb-5"></h2>
+
+                    <div id="options-list" class="space-y-3"></div>
+
+                    <div id="instant-feedback" class="hidden mt-5 p-4 rounded-2xl border text-xs sm:text-sm font-bold leading-relaxed"></div>
+
+                    <div class="mt-7 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <button type="button" id="prev-btn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border-2 border-slate-200 text-slate-700 font-extrabold text-sm hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition">
+                            السابق
+                        </button>
+                        <button type="button" id="next-btn" onclick="nextQuestion()" class="px-6 py-3 rounded-xl bg-moe-primary hover:bg-moe-dark text-white font-black text-sm sm:text-base shadow transition">
+                            <span id="next-btn-label">السؤال التالي</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. شاشة النتيجة والشهادة -->
+        <section id="result-screen" class="hidden max-w-4xl mx-auto fade-in space-y-6">
+            <div class="certificate-card rounded-3xl p-6 sm:p-9 text-center shadow-lg">
+                <div class="text-xs font-extrabold text-moe-primary mb-1">المملكة العربية السعودية - وزارة التعليم</div>
+                <h2 class="text-xl sm:text-2xl font-black text-moe-dark mb-1">متوسطة العلاء بن الحضرمي</h2>
+                <p class="text-xs sm:text-sm font-bold text-amber-700 mb-4">بطاقة إنجاز تدريبات نافس - مجال القراءة (الصف الثالث المتوسط)</p>
+
+                <div id="sync-status-badge" class="inline-block bg-emerald-100 text-emerald-900 border border-emerald-300 px-4 py-1.5 rounded-full text-xs font-extrabold mb-5">
+                    جاري تسجيل النتيجة...
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 border border-emerald-200 max-w-lg mx-auto mb-6">
+                    <div id="cert-name" class="text-xl sm:text-2xl font-black text-slate-900">اسم الطالب</div>
+                    <div id="cert-class" class="text-xs sm:text-sm font-extrabold text-moe-primary mt-1">الفصل الدراسي</div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto mb-6">
+                    <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+                        <div class="text-xs text-slate-500 font-bold">الدرجة</div>
+                        <div class="text-xl font-black text-moe-primary mt-0.5"><span id="cert-score">0</span> / 16</div>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+                        <div class="text-xs text-slate-500 font-bold">النسبة المئوية</div>
+                        <div id="cert-percent" class="text-xl font-black text-amber-600 mt-0.5">0%</div>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+                        <div class="text-xs text-slate-500 font-bold">الزمن</div>
+                        <div id="cert-time" class="text-xl font-black text-slate-800 mt-0.5" dir="ltr">00:00</div>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+                        <div class="text-xs text-slate-500 font-bold">التقدير</div>
+                        <div id="cert-rank" class="text-base font-black text-emerald-700 mt-1">متميز</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button type="button" onclick="copyReport()" class="px-5 py-3 rounded-2xl bg-moe-dark hover:bg-moe-primary text-white font-extrabold text-sm shadow transition">
+                        نسخ التقرير
+                    </button>
+                    <button type="button" onclick="restartQuiz()" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-200 font-extrabold text-sm transition">
+                        إعادة التدريب
+                    </button>
+                </div>
+
+                <div id="copy-confirm" class="hidden mt-3 text-xs font-extrabold text-emerald-700 bg-emerald-100 inline-block px-4 py-1.5 rounded-full">
+                    تم نسخ التقرير بنجاح!
+                </div>
+            </div>
+
+            <!-- مراجعة الأسئلة -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7">
+                <h3 class="text-base sm:text-lg font-black text-slate-800 mb-4 pb-3 border-b border-slate-100">مراجعة الإجابات</h3>
+                <div id="review-container" class="space-y-3"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- نافذة لوحة المعلم -->
+    <div id="teacher-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="bg-moe-dark text-white px-5 py-4 flex items-center justify-between">
+                <h3 class="font-black text-sm sm:text-base">لوحة متابعة المعلم - مجال القراءة</h3>
+                <button type="button" onclick="closeTeacherModal()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">إغلاق</button>
+            </div>
+
+            <div id="pin-screen" class="p-8 text-center max-w-xs mx-auto my-auto space-y-4">
+                <h4 class="font-black text-base text-slate-800">أدخل رمز المرور</h4>
+                <div id="pin-error" class="hidden text-xs font-bold text-red-600 bg-red-50 p-2 rounded-xl">الرمز السري غير صحيح</div>
+                <input type="password" id="pin-input" maxlength="6" placeholder="••••" class="w-full text-center text-xl font-black tracking-widest py-2.5 rounded-xl border-2 border-slate-200 focus:border-moe-primary outline-none">
+                <button type="button" onclick="checkTeacherPin()" class="w-full py-2.5 rounded-xl bg-moe-primary hover:bg-moe-dark text-white font-extrabold text-sm transition">
+                    دخول
+                </button>
+            </div>
+
+            <div id="dashboard-screen" class="hidden flex-col flex-grow overflow-hidden">
+                <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs font-extrabold text-slate-700">الفصل:</label>
+                        <select id="filter-class" onchange="renderTeacherRows()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                            <option value="الكل">جميع الفصول</option>
+                            <option value="ثالث أول">ثالث أول</option>
+                            <option value="ثالث ثاني">ثالث ثاني</option>
+                            <option value="ثالث ثالث">ثالث ثالث</option>
+                            <option value="ثالث رابع">ثالث رابع</option>
+                            <option value="ثالث خامس">ثالث خامس</option>
+                        </select>
+                        <span id="records-count" class="text-xs font-black bg-moe-soft text-moe-dark px-3 py-1.5 rounded-xl">0 طالب</span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="refreshTeacherData()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-xs font-extrabold">تحديث</button>
+                        <button type="button" onclick="exportCSV()" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold">تصدير CSV</button>
+                    </div>
+                </div>
+
+                <div class="flex-grow overflow-auto p-4">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-moe-soft text-moe-dark text-xs font-black border-b border-emerald-200">
+                                <th class="p-2.5">#</th>
+                                <th class="p-2.5">اسم الطالب</th>
+                                <th class="p-2.5">الفصل</th>
+                                <th class="p-2.5">الدرجة</th>
+                                <th class="p-2.5">النسبة</th>
+                                <th class="p-2.5">الزمن</th>
+                                <th class="p-2.5">الوقت</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-rows" class="text-xs sm:text-sm divide-y divide-slate-100 font-bold"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-white border-t border-slate-200 py-3.5 text-center text-xs font-bold text-slate-500">
+        متوسطة العلاء بن الحضرمي • تدريبات الاختبارات الوطنية (نافس) - الصف الثالث المتوسط
+    </footer>
+
+    <!-- اتصال سحابي آمن مع معالجة هادئة لأي تعثر -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        let db = null;
+        let authReady = false;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'nafis-alaa-reading';
+        const STORAGE_KEY = 'nafis_reading_alaa_records';
+
+        async function initCloudSafely() {
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+                const config = JSON.parse(__firebase_config);
+                const app = initializeApp(config);
+                const auth = getAuth(app);
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                db = getFirestore(app);
+                authReady = true;
+            } catch (_) {
+                // تعثر الاتصال السحابي لا يوقف التطبيق أبداً
+                authReady = false;
+            }
+        }
+
+        initCloudSafely();
+
+        window.recordStudentResult = async function(entry) {
+            const badge = document.getElementById('sync-status-badge');
+            const fullEntry = {
+                ...entry,
+                timeLabel: new Date().toLocaleString('ar-SA', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' })
+            };
+
+            try {
+                const localList = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                localList.unshift(fullEntry);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(localList));
+            } catch (_) {}
+
+            if (db && authReady) {
+                try {
+                    const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'nafis_reading_results');
+                    await addDoc(colRef, { ...fullEntry, createdAt: serverTimestamp() });
+                    badge.textContent = "تم رصد النتيجة تلقائياً في سجل المعلم ✓";
+                    return;
+                } catch (_) {}
+            }
+            badge.textContent = "تم حفظ النتيجة بنجاح ✓";
+        };
+
+        window.fetchStudentResults = async function() {
+            let list = [];
+            if (db && authReady) {
+                try {
+                    const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'nafis_reading_results');
+                    const snap = await getDocs(colRef);
+                    snap.forEach(d => list.push(d.data()));
+                } catch (_) {}
+            }
+            try {
+                const localList = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                if (list.length === 0) list = localList;
+            } catch (_) {}
+            return list;
+        };
+    </script>
+
+    <script>
+        // النصوص الكاملة كما وردت في أوراق الاختبار
+        const passages = {
+            1: {
+                title: "النص الأول: (الرحمة)",
+                paragraphs: [
+                    "سأكون في هذه المرة شاعرًا بلا قافية ولا بحر؛ لأني أريدُ أن أخاطبَ القلب وجهًا لوجه، ولا سبيل إلى ذلك إلا سبيلُ الشِّعر.",
+                    "إن البذورَ تُلقى في الأرض فلا تنبت إلا إذا حرَث الحارث تربَتها، وجعل عاليَها سافلها، وكذلك القلبُ لا تبلغُ منه العظةُ إلا إذا داخلته وتخلَّلت أجزاءه، وبلغت سويداءَه، ولا مِحراثَ للقلب غير الشعر.",
+                    "أيها الرجلُ السعيد، كن رحيمًا، أشعِر قلبَك الرحمةَ، ليكن قلبُك الرحمةَ بعينها..",
+                    "أحسن إلى الفقراء والبائسين، وأعِدُك وعدًا صادقًا أنك ستمرُّ في بعض لياليك على بعض الأحياء الخاملة، فتسمع مَن يحدِّث جاره من حيث لا يعلمُ بمكانِك منه أنك أكرَمُ مخلوق، وأشرفُ إنسان، ثم يُعقب الثناءَ عليك بالدعاء لك أن يجزيك اللهُ خيرًا بما فعلت، فيدعو صاحبُه بدعائه، ويرجو برجائه، وهنالك تجدُ من سرور النفس وحبورها بهذا الذِّكر الجميل في هذه البيئة الخاملة ما يجِدُه الصالحون إذا ذُكروا في الملأ الأعلى.",
+                    "إن السماء تبكي بدموع الغمام، ويخفق قلبُها بلمعان البرق، وتصرُخ بهدير الرَّعد، وإن الأرضَ تئنُّ بحفيف الريح، وتضِجُّ بأمواج البحر، وما بكاءُ السماء وأنين الأرض إلا رحمة بالإنسان.",
+                    "إن اليدَ التي تصون الدموع أفضلُ من اليد التي تريق الدماء.",
+                    "إذا وَجد الحكيمُ بين جوانح الإنسان ضالته من القلب الرحيم، وجَد المجتمع ضالتَه من السعادة والهناء.",
+                    "لو تراحم الناس لمَا كان بينهم جائعٌ ولا عارٍ، ولا مغبون ولا مهضوم، ولأقفرت الجفونُ من المدامع، واطمأنت الجنوبُ في المضاجع، ولمَحَتِ الرحمةُ الشقاءَ من المجتمع، كما يمحو لسانُ الصبح مدادَ الظلام.",
+                    "أيها السعداء، أحسنوا إلى البائسين والفقراء، وامسحوا دموعَ الأشقياء، وارحَموا من في الأرض يرحَمْكم من في السماء."
+                ]
+            },
+            2: {
+                title: "النص الثاني: (الطب عند العرب)",
+                paragraphs: [
+                    "كان العرب في العصر الجاهلي وعصر صدر الإسلام يمارسون الطب على نطاق واسع، مازجين تجاربهم بتجارب جيرانهم من الشعوب الأخرى، حيث كان الطب عبارة عن ممارسات تقليدية متوارثة، حول الصحة والمرض التي يتم بها علاج الأمراض، واعتمد العرب في علاجهم لتلك الأمراض على العلاج بالأعشاب والعلاج الكلي بالحجامة والتجبير.",
+                    "وازدهر الطب عند العرب كثيرا في العصر العباسي، وزاد عدد الأطباء بشكل مذهل، واشتهر من الأطباء غير المسلمين في أوائل عهد الدولة العباسية الطبيب (بن بختيشوع)، الذي استقدمه أبو جعفر المنصور إلى بغداد لعلة ألمّت به، وقد نجح في علاجه، ونقل بين يديه الكثير من كتب اليونان عن طريق الترجمة.",
+                    "وكان لحركة الترجمة العلمية تأثير في إثراء المكتبات والمدارس بجل تراث القدماء، والانطلاق بخطى سريعة إلى عهد جديد في التأليف الطبي، وبلغ التأليف بعد ذلك قمته كمًّا وكيفًا بفضل عدد كبير من علماء الطب، الذين تميزوا بغزارة إنتاجهم وعظمة ابتكاراتهم وسلامة.",
+                    "ومن أشهر الأطباء المسلمين الذين برزوا في ذلك الحين: جالينوس العرب (أبو بكر الرازي)، وعميد الجراحة العربية (أبو القاسم الزهراوي)، والشيخ الرئيس (ابن سينا)، ونابغة عصره في الطب (ابن النفيس)، وقد قدَّم هؤلاء الرواد مع غيرهم خدمات جليلة للحضارة الإنسانية، تتمثّل في مؤلفاتهم القيمة التي نهلت منها أوروبا في القرون الوسطى، وظلَّ معظمها يُدرَّس في الجامعات الأوروبية حتى عهد قريب.",
+                    "وتعددت مجالات الأطباء، فمنهم طبيب الأطفال، والأنف والعيون (الكحال) والجراح، ومن أشهر أطباء العيون (علي بن عيسى البغدادي)، الذي توفي عام 1010م بالعراق، وله 23 كتابا في الرمد، أهمها كتاب \"تذكرة الكحالين\"، ووصف فيه مائة وثلاثين مرضًا من أمراض العيون.",
+                    "وأكثر ما اشتهر به العرب في مجال الطب، طب الجراحة والتخدير، ولقد قاموا بتأليف الكتب الطبية التي تصف العمليات الجراحية، مثل كتاب الزهراوي \"التصريف لمن عجز عن التأليف\"، كما نجح العرب في صناعة الخيوط الجراحية من أمعاء القطط والحيوانات الأخرى."
+                ]
+            }
+        };
+
+        // 16 سؤالاً (8 للنص الأول + 8 للنص الثاني)
+        const questions = [
+            // النص الأول: الرحمة (1 - 8)
+            {
+                passageId: 1,
+                skill: "العلاقات اللغوية",
+                question: "العلاقة التي تربط بين كلمتي \"عالمها\" و\"سافلها\" في النص هي:",
+                options: ["ترادف", "تضاد", "تشبيه", "تأكيد"],
+                correct: 1,
+                note: "العالي عكس السافل، فالعلاقة بينهما تضاد."
+            },
+            {
+                passageId: 1,
+                skill: "التناظر اللفظي",
+                question: "العلاقة المشابهة للعلاقة بين كلمتي ( سويداء ، القلب ) هي:",
+                options: ["( الأمواج ، البحر )", "( جفون ، مدامع )", "( جائع ، عاري )", "( شاعر ، قافية )"],
+                correct: 0,
+                note: "السويداء جزء داخل القلب، كما أن الأمواج جزء من البحر."
+            },
+            {
+                passageId: 1,
+                skill: "الأفكار الرئيسة",
+                question: "الفكرة الرئيسة للفقرة: ( إذا وَجد الحكيمُ بين جوانح الإنسان .... مدادَ الظلام ) هي:",
+                options: ["مفهوم الرحمة", "الأثر الطيب للرحمة في المجتمع", "الأثر الطيب للصدق في المجتمع", "أثر الرحمة في نفس الراحم"],
+                correct: 1,
+                note: "تُبرز الفقرة أثر الرحمة في إزالة الشقاء وتحقيق السعادة للمجتمع."
+            },
+            {
+                passageId: 1,
+                skill: "الحقيقة والرأي",
+                question: "أيُّ العبارات الآتية تعبر عن رأي؟",
+                options: [
+                    "ارحموا من في الأرض يرحمكم من في السماء",
+                    "لا محراث للقلب غير الشعر",
+                    "لا تنقص الصدقة من المال",
+                    "لا تنبت البذور إلا إذا حرثت الأرض"
+                ],
+                correct: 1,
+                note: "عبارة (لا محراث للقلب غير الشعر) تصوير أدبي يمثل رأي الكاتب."
+            },
+            {
+                passageId: 1,
+                skill: "استنتاج المعاني",
+                question: "أيٌّ من المعاني التالية تشير إلى (تحقيق مبدأ الرحمة في المجتمع)؟",
+                options: [
+                    "أيها السعداء أحسنوا إلى البائسين",
+                    "الشعر سبيل مخاطبة القلوب",
+                    "السماء تبكي بدموع الغمام",
+                    "الأرض تئن بحفيف الريح"
+                ],
+                correct: 0,
+                note: "الإحسان إلى البائسين والفقراء يجسد تحقيق مبدأ الرحمة في المجتمع."
+            },
+            {
+                passageId: 1,
+                skill: "الربط بالواقع",
+                question: "في أي المنصات التالية تتجلى معاني الرحمة؟",
+                options: ["منصة ناجز", "منصة إحسان", "منصة مدرستي", "منصة أبشر"],
+                correct: 1,
+                note: "منصة إحسان تُعنى بالعمل الخيري والتكافل ومساعدة المحتاجين."
+            },
+            {
+                passageId: 1,
+                skill: "تحليل المعنى",
+                question: "تحقق الرحمة في المجتمع توازناً:",
+                options: ["سياسياً", "اقتصادياً", "صحياً", "اجتماعياً"],
+                correct: 3,
+                note: "التراحم يوثق الروابط بين أفراد المجتمع ويحقق توازناً اجتماعياً."
+            },
+            {
+                passageId: 1,
+                skill: "الاستعمال اللغوي",
+                question: "الجملة التي استُعملت فيها كلمة ( تُريقُ ) بشكل صحيح هي:",
+                options: [
+                    "تريق الطالبة كتبها من الحقيبة",
+                    "الأم تريق الأرز في الصحن",
+                    "تريق المعلمة الماء على النباتات",
+                    "تريق الطفلة التراب على ملابسها"
+                ],
+                correct: 2,
+                note: "يُقال أراق الماء أو الدمع أي صبّه وسكبه."
+            },
+
+            // النص الثاني: الطب عند العرب (9 - 16)
+            {
+                passageId: 2,
+                skill: "معاني المفردات",
+                question: "كلمة \"الرَّمَد\" تعني:",
+                options: [
+                    "عدوى فيروسية مميتة في أغلب الأحيان",
+                    "مرض بكتيري ينتشر بسبب الماء الملوث",
+                    "التهاب يصيب العين ويسبب انتفاخها",
+                    "مرض معدي يسبب احمرار الجلد"
+                ],
+                correct: 2,
+                note: "الرمد التهاب يصيب العين، وقد برع فيه أطباء العيون (الكحالون)."
+            },
+            {
+                passageId: 2,
+                skill: "المرادفات",
+                question: "مرادف كلمة \"بغزارة\" هي:",
+                options: ["بكثرة", "بقلة", "بسرعة", "بخفة"],
+                correct: 0,
+                note: "الغزارة تعني الكثرة والوفرة."
+            },
+            {
+                passageId: 2,
+                skill: "دلالة الألفاظ",
+                question: "معنى كلمتي \"الكم والكيف\":",
+                options: [
+                    "كلاهما تعنيان: الكثرة",
+                    "كلاهما تعنيان: الجودة",
+                    "الكيف يعني الكثرة والكم يعني الجودة",
+                    "الكم يعني الكثرة والكيف يعني الجودة"
+                ],
+                correct: 3,
+                note: "الكم يدل على الكثرة والعدد، والكيف يدل على النوعية والجودة."
+            },
+            {
+                passageId: 2,
+                skill: "التحقق من المعلومات",
+                question: "ميّز العبارة الخاطئة من بين العبارات التالية وفق النص:",
+                options: [
+                    "قلة الاهتمام بالطب وعلومه عند العرب قديماً",
+                    "مؤلفات العرب الطبية استفادت منها أوروبا",
+                    "نجاح العرب في إيجاد العلاج لكثير من الأمراض",
+                    "علاج الأمراض في العصر الجاهلي بالحجامة والتجبير"
+                ],
+                correct: 0,
+                note: "النص يؤكد اهتمام العرب بالطب وازدهاره الكبير لديهم."
+            },
+            {
+                passageId: 2,
+                skill: "الفكرة العامة",
+                question: "الفكرة العامة للنص:",
+                options: ["مؤلفات العرب المسلمين", "تاريخ الطب العربي", "مفهوم الطب الحديث", "علاقة الطب بالعلوم الأخرى"],
+                correct: 1,
+                note: "يتناول النص مسيرة الطب عند العرب وتطوره عبر العصور."
+            },
+            {
+                passageId: 2,
+                skill: "العلاقات بين الجمل",
+                question: "علاقة جملة ( لعلةٍ ألمّت به ) بما قبلها:",
+                options: ["تعليل", "توضيح", "سبب", "نتيجة"],
+                correct: 0,
+                note: "اللام لام التعليل وتبين سبب استقدام الطبيب إلى بغداد."
+            },
+            {
+                passageId: 2,
+                skill: "الاستدلال",
+                question: "نهلت أوروبا من مؤلفات المسلمين، دلّ ذلك على:",
+                options: [
+                    "اتصال علماء المسلمين بعلماء أوروبا",
+                    "اقتصار أوروبا على الأخذ بالنصوص العلمية",
+                    "نشر أوروبا مؤلفات المسلمين عن طريق الإعلام",
+                    "تدريس أوروبا مؤلفات المسلمين بالجامعات الأوروبية"
+                ],
+                correct: 3,
+                note: "ذكر النص أن مؤلفات العلماء المسلمين ظلت تُدرّس في الجامعات الأوروبية."
+            },
+            {
+                passageId: 2,
+                skill: "استخراج الأدلة",
+                question: "من وجهة نظرك ما دليل تطور الطب في عهد الخليفة المنصور؟",
+                options: ["زيادة عدد الأطباء", "صناعة الأدوية", "انتشار المؤلفات الطبية", "العلاج بالأعشاب"],
+                correct: 0,
+                note: "أشار النص إلى ازدهار الطب وزيادة عدد الأطباء بشكل ملحوظ."
+            }
+        ];
+
+        // حالة التطبيق
+        let studentName = "";
+        let studentClass = "";
+        let currentIndex = 0;
+        let answers = new Array(questions.length).fill(null);
+        let score = 0;
+        let elapsedSeconds = 0;
+        let timerId = null;
+        let activePassageId = null;
+        let teacherData = [];
+
+        function startQuiz(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('student-name').value.trim();
+            const classVal = document.getElementById('student-class').value;
+            const errBox = document.getElementById('form-error');
+
+            if (!nameVal || !classVal) {
+                errBox.classList.remove('hidden');
+                return;
+            }
+            errBox.classList.add('hidden');
+
+            studentName = nameVal;
+            studentClass = classVal;
+
+            document.getElementById('display-student-name').textContent = studentName;
+            document.getElementById('display-student-class').textContent = "الفصل: " + studentClass;
+
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('header-timer-box').classList.remove('hidden');
+            document.getElementById('header-timer-box').classList.add('flex');
+
+            elapsedSeconds = 0;
+            clearInterval(timerId);
+            document.getElementById('timer-display').textContent = "00:00";
+            timerId = setInterval(() => {
+                elapsedSeconds++;
+                document.getElementById('timer-display').textContent = formatDuration(elapsedSeconds);
+            }, 1000);
+
+            loadQuestion(0);
+        }
+
+        function formatDuration(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function renderPassage(pId) {
+            if (activePassageId === pId) return;
+            activePassageId = pId;
+            const p = passages[pId];
+            document.getElementById('passage-title').textContent = p.title;
+            document.getElementById('passage-badge').textContent = p.title;
+            const box = document.getElementById('passage-scroll-box');
+            box.innerHTML = p.paragraphs.map(para => `<p>${para}</p>`).join('');
+            box.scrollTop = 0;
+        }
+
+        function toggleMobilePassage() {
+            const box = document.getElementById('passage-scroll-box');
+            box.classList.toggle('hidden');
+        }
+
+        function loadQuestion(idx) {
+            currentIndex = idx;
+            const q = questions[idx];
+            renderPassage(q.passageId);
+
+            document.getElementById('q-current-num').textContent = idx + 1;
+            document.getElementById('progress-bar').style.width = `${((idx + 1) / questions.length) * 100}%`;
+            document.getElementById('q-skill').textContent = q.skill;
+            document.getElementById('q-text').textContent = `${idx + 1}. ${q.question}`;
+
+            const letters = ['أ', 'ب', 'ج', 'د'];
+            const answered = answers[idx] !== null;
+            const list = document.getElementById('options-list');
+
+            list.innerHTML = q.options.map((opt, oIdx) => {
+                let cls = "border-slate-200 bg-white hover:border-moe-primary hover:bg-moe-soft/40 text-slate-800";
+                let badge = "bg-slate-100 text-slate-700";
+
+                if (answered) {
+                    if (oIdx === q.correct) {
+                        cls = "border-emerald-500 bg-emerald-50 text-emerald-950";
+                        badge = "bg-emerald-600 text-white";
+                    } else if (oIdx === answers[idx]) {
+                        cls = "border-red-500 bg-red-50 text-red-950";
+                        badge = "bg-red-600 text-white";
+                    } else {
+                        cls = "border-slate-200 bg-slate-50 text-slate-400";
+                    }
+                }
+
+                return `
+                    <button type="button" onclick="chooseOption(${oIdx})" ${answered ? 'disabled' : ''}
+                        class="w-full text-right p-3.5 sm:p-4 rounded-2xl border-2 flex items-center gap-3 font-bold text-sm sm:text-base transition ${cls}">
+                        <span class="w-8 h-8 rounded-xl flex items-center justify-center font-black text-xs shrink-0 ${badge}">${letters[oIdx]}</span>
+                        <span>${opt}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const fb = document.getElementById('instant-feedback');
+            if (answered) {
+                const isRight = answers[idx] === q.correct;
+                fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-amber-50', 'border-amber-300', 'text-amber-900');
+                if (isRight) {
+                    fb.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                    fb.textContent = "إجابة صحيحة! " + q.note;
+                } else {
+                    fb.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
+                    fb.textContent = "إجابة غير صحيحة — " + q.note;
+                }
+            } else {
+                fb.classList.add('hidden');
+            }
+
+            document.getElementById('prev-btn').disabled = (idx === 0);
+            document.getElementById('next-btn-label').textContent = (idx === questions.length - 1) ? "إنهاء وعرض النتيجة" : "السؤال التالي";
+        }
+
+        function chooseOption(oIdx) {
+            if (answers[currentIndex] !== null) return;
+            answers[currentIndex] = oIdx;
+            if (oIdx === questions[currentIndex].correct) {
+                score++;
+                document.getElementById('live-score').textContent = score;
+            }
+            loadQuestion(currentIndex);
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) loadQuestion(currentIndex - 1);
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) {
+                loadQuestion(currentIndex + 1);
+            } else {
+                finishQuiz();
+            }
+        }
+
+        async function finishQuiz() {
+            clearInterval(timerId);
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('header-timer-box').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            const total = questions.length;
+            const pct = Math.round((score / total) * 100);
+            const timeStr = formatDuration(elapsedSeconds);
+
+            document.getElementById('cert-name').textContent = studentName;
+            document.getElementById('cert-class').textContent = "الفصل: " + studentClass;
+            document.getElementById('cert-score').textContent = score;
+            document.getElementById('cert-percent').textContent = pct + "%";
+            document.getElementById('cert-time').textContent = timeStr;
+
+            let rank = "محتاج لتدريب";
+            if (pct >= 90) rank = "ممتاز";
+            else if (pct >= 75) rank = "جيد جداً";
+            else if (pct >= 50) rank = "جيد";
+            document.getElementById('cert-rank').textContent = rank;
+
+            renderReview();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (window.recordStudentResult) {
+                await window.recordStudentResult({
+                    studentName,
+                    studentClass,
+                    score,
+                    total,
+                    percentage: pct,
+                    timeSpent: timeStr
+                });
+            }
+        }
+
+        function renderReview() {
+            const letters = ['أ', 'ب', 'ج', 'د'];
+            const container = document.getElementById('review-container');
+            container.innerHTML = questions.map((q, i) => {
+                const ans = answers[i];
+                const ok = ans !== null && ans === q.correct;
+                return `
+                    <div class="p-4 rounded-2xl border ${ok ? 'border-emerald-200 bg-emerald-50/30' : 'border-red-200 bg-red-50/30'}">
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <span class="font-extrabold text-sm text-slate-900">${i + 1}. ${q.question}</span>
+                            <span class="text-xs font-black px-2.5 py-0.5 rounded-full shrink-0 ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                                ${ok ? 'صحيحة' : 'خاطئة'}
+                            </span>
+                        </div>
+                        <div class="text-xs font-bold ${ok ? 'text-emerald-700' : 'text-red-700'}">
+                            إجابتك: ${ans !== null ? `(${letters[ans]}) ${q.options[ans]}` : 'لم يُجب'}
+                        </div>
+                        ${!ok ? `<div class="text-xs font-bold text-emerald-700 mt-0.5">الصحيحة: (${letters[q.correct]}) ${q.options[q.correct]}</div>` : ''}
+                        <div class="text-xs text-slate-600 mt-1">${q.note}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function copyReport() {
+            const total = questions.length;
+            const pct = Math.round((score / total) * 100);
+            const timeStr = formatDuration(elapsedSeconds);
+            const text = `نتيجة تدريبات نافس - مجال القراءة\nالمدرسة: متوسطة العلاء بن الحضرمي\nالطالب: ${studentName}\nالفصل: ${studentClass}\nالدرجة: ${score} من ${total} (${pct}%)\nالزمن: ${timeStr}`;
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+
+            const confirmEl = document.getElementById('copy-confirm');
+            confirmEl.classList.remove('hidden');
+            setTimeout(() => confirmEl.classList.add('hidden'), 3000);
+        }
+
+        function restartQuiz() {
+            currentIndex = 0;
+            answers = new Array(questions.length).fill(null);
+            score = 0;
+            activePassageId = null;
+            document.getElementById('live-score').textContent = "0";
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('header-timer-box').classList.remove('hidden');
+            document.getElementById('header-timer-box').classList.add('flex');
+
+            elapsedSeconds = 0;
+            clearInterval(timerId);
+            document.getElementById('timer-display').textContent = "00:00";
+            timerId = setInterval(() => {
+                elapsedSeconds++;
+                document.getElementById('timer-display').textContent = formatDuration(elapsedSeconds);
+            }, 1000);
+
+            loadQuestion(0);
+        }
+
+        // لوحة المعلم
+        function openTeacherModal() {
+            document.getElementById('teacher-modal').classList.remove('hidden');
+            document.getElementById('pin-input').value = "";
+            document.getElementById('pin-error').classList.add('hidden');
+        }
+
+        function closeTeacherModal() {
+            document.getElementById('teacher-modal').classList.add('hidden');
+        }
+
+        function checkTeacherPin() {
+            const val = document.getElementById('pin-input').value.trim();
+            if (val === "2026") {
+                document.getElementById('pin-screen').classList.add('hidden');
+                document.getElementById('dashboard-screen').classList.remove('hidden');
+                document.getElementById('dashboard-screen').classList.add('flex');
+                refreshTeacherData();
+            } else {
+                document.getElementById('pin-error').classList.remove('hidden');
+            }
+        }
+
+        async function refreshTeacherData() {
+            if (window.fetchStudentResults) {
+                teacherData = await window.fetchStudentResults();
+            }
+            renderTeacherRows();
+        }
+
+        function renderTeacherRows() {
+            const f = document.getElementById('filter-class').value;
+            const rows = f === "الكل" ? teacherData : teacherData.filter(r => r.studentClass === f);
+            document.getElementById('records-count').textContent = `${rows.length} طالب`;
+
+            const tbody = document.getElementById('teacher-rows');
+            if (rows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="p-6 text-center text-slate-400">لا توجد نتائج مسجلة بعد.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = rows.map((r, i) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-2.5 text-slate-500">${i + 1}</td>
+                    <td class="p-2.5 text-slate-900">${r.studentName}</td>
+                    <td class="p-2.5"><span class="bg-moe-soft text-moe-dark px-2 py-0.5 rounded-full text-xs">${r.studentClass}</span></td>
+                    <td class="p-2.5 text-moe-primary font-black">${r.score} / ${r.total || 16}</td>
+                    <td class="p-2.5 text-amber-700">${r.percentage}%</td>
+                    <td class="p-2.5 text-slate-600" dir="ltr">${r.timeSpent || '-'}</td>
+                    <td class="p-2.5 text-xs text-slate-500">${r.timeLabel || ''}</td>
+                </tr>
+            `).join('');
+        }
+
+        function exportCSV() {
+            const f = document.getElementById('filter-class').value;
+            const rows = f === "الكل" ? teacherData : teacherData.filter(r => r.studentClass === f);
+            let csv = "\uFEFFم,اسم الطالب,الفصل,الدرجة,الكلية,النسبة,الزمن,الوقت\n";
+            rows.forEach((r, i) => {
+                csv += `${i + 1},"${r.studentName}","${r.studentClass}",${r.score},${r.total || 16},${r.percentage}%,"${r.timeSpent || '-'}","${r.timeLabel || ''}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `نافس_قراءة_العلاء_بن_الحضرمي_${f}.csv`;
+            a.click();
+        }
+    </script>
+</body>
+</html>
+```
